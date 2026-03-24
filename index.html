@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIS Chapter 1 Study Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0B0E14;
+            --surface: #161B22;
+            --accent: #58A6FF;
+            --text-main: #E6EDF3;
+            --text-dim: #8B949E;
+            --correct: #238636;
+            --wrong: #DA3633;
+            --border: #30363D;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        nav {
+            width: 260px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .nav-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .nav-btn.active {
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
+        }
+
+        main {
+            margin-left: 260px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .search-bar {
+            width: 100%;
+            padding: 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .vocab-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .vocab-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            display: block;
+            margin-top: 1rem;
+        }
+
+        .example-box {
+            background: rgba(88, 166, 255, 0.05);
+            border-left: 3px solid var(--accent);
+            padding: 1rem;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        .q-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .q-number {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .scenario {
+            line-height: 1.65;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .question-line {
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin-top: 0.6rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            border-color: var(--accent);
+        }
+
+        .option.correct {
+            background: var(--correct);
+            border-color: var(--correct);
+        }
+
+        .option.wrong {
+            background: var(--wrong);
+            border-color: var(--wrong);
+        }
+
+        .answer-block {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            display: none;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            border: 1px solid var(--border);
+        }
+
+        .answer-block strong {
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+
+            body {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h1>MIS Chapter 1</h1>
+    <button class="nav-btn active" onclick="showTab('vocab', this)">Terms</button>
+    <button class="nav-btn" onclick="showTab('quiz', this)">Practice Quiz</button>
+    <div style="margin-top: 2rem; font-size: 0.8rem; color: var(--text-dim); line-height: 1.5;">
+        Focus: business processes, data, metrics, disruption, mental models, and technology fundamentals.
+    </div>
+</nav>
+
+<main>
+    <section id="vocab" class="section active">
+        <input type="text" class="search-bar" id="search" placeholder="Search Chapter 1 terms..." onkeyup="filterVocab()">
+        <div id="vocab-container"></div>
+    </section>
+
+    <section id="quiz" class="section">
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<script>
+const vocabData = [
+    {
+        term: "Business Process",
+        exact: "A set of related steps or activities that organizations use to accomplish a specific task or goal.",
+        simple: "The way a business gets work done step by step.",
+        example: "A coffee shop taking an order, making the drink, and collecting payment is following a business process."
+    },
+    {
+        term: "Capital",
+        exact: "Financial resources or assets that a firm uses to invest in operations, equipment, growth, or new opportunities.",
+        simple: "Money and resources a business uses to build or grow.",
+        example: "A startup raises capital to buy equipment and hire employees."
+    },
+    {
+        term: "Curse of knowledge",
+        exact: "A bias in which someone who understands something well has trouble imagining what it is like not to know it.",
+        simple: "When experts forget how confusing something is for beginners.",
+        example: "A developer explains an app with technical terms that first-time users do not understand."
+    },
+    {
+        term: "Data",
+        exact: "Raw facts, figures, or observations that can be stored, processed, and analyzed.",
+        simple: "Basic facts and numbers collected by a system or business.",
+        example: "Daily sales totals, customer names, and website clicks are all data."
+    },
+    {
+        term: "Disruptive technology",
+        exact: "A new technology that changes markets by offering simpler, cheaper, or more accessible alternatives that can reshape industries over time.",
+        simple: "A new technology that changes how businesses compete.",
+        example: "Streaming services disrupted traditional video rental stores."
+    },
+    {
+        term: "Hype cycle",
+        exact: "A pattern in which excitement about a technology rises quickly, expectations become unrealistic, disappointment follows, and then more realistic understanding develops over time.",
+        simple: "The rise and fall of excitement around new technology before people understand its real value.",
+        example: "A new AI tool gets huge attention, then criticism, and later finds useful business roles after the hype settles."
+    },
+    {
+        term: "Inherent processes",
+        exact: "Natural or built-in processes that come with a system, technology, or organization because of how it is designed to operate.",
+        simple: "Processes that are built into how something works.",
+        example: "An online checkout system has inherent processes for pricing, payment, and confirmation."
+    },
+    {
+        term: "Mental models",
+        exact: "The assumptions, beliefs, and internal frameworks people use to understand how the world works and make decisions.",
+        simple: "The way people think about and explain how things work.",
+        example: "A manager may use a mental model that lower prices always increase demand, even when the situation is more complex."
+    },
+    {
+        term: "Metrics",
+        exact: "Measures used to track performance, progress, or success.",
+        simple: "Numbers used to judge how well something is doing.",
+        example: "Profit margin, app downloads, and customer retention are business metrics."
+    },
+    {
+        term: "Moore's Law",
+        exact: "The observation that the number of transistors on a chip tends to double over time, increasing computing power while reducing cost per unit of performance.",
+        simple: "Computers tend to get faster and cheaper over time.",
+        example: "A new laptop may cost about the same as an older one but be much more powerful."
+    },
+    {
+        term: "Software",
+        exact: "The programs and instructions that tell hardware what to do.",
+        simple: "The code and apps that make a computer useful.",
+        example: "Word, Excel, and a phone app are all software."
+    }
+];
+
+const quizData = [
+    {
+        scenario: "A student team launches a small online merch store for their campus club. They collect order forms, confirm payments, package shirts, and send pickup emails. One member says they should map each step carefully so they can find delays and mistakes before sales increase. The professor says they are really talking about how work flows through the organization.",
+        question: "Which concept BEST fits what the team is trying to map?",
+        options: [
+            "A. Metrics because they need numbers to judge performance",
+            "B. Business process because they are examining the steps used to complete work",
+            "C. Capital because they need funds to buy more shirts",
+            "D. Data because they are collecting names and order totals"
+        ],
+        correct: 1,
+        explanation: "B is correct because a business process is the set of steps used to accomplish a task, and the team is looking at how orders move from form to pickup. A is wrong because metrics measure performance, but the main focus here is the flow of work itself. C is wrong because capital refers to resources or funding, which is not the main issue. D is wrong because data may be involved, but the scenario is about the sequence of activities, not just raw facts."
+    },
+    {
+        scenario: "A startup founder shows investors website traffic, repeat purchase rates, average order value, and profit margin each week. She says these numbers help her see whether the company is improving or falling behind. Her advisor says that without these measures, the team would be making decisions mostly on guesses.",
+        question: "Which concept BEST describes the numbers the founder is tracking?",
+        options: [
+            "A. Mental models because they shape how managers think about growth",
+            "B. Data because all stored facts are automatically performance measures",
+            "C. Metrics because the numbers are being used to evaluate performance",
+            "D. Inherent processes because every company has built-in reporting steps"
+        ],
+        correct: 2,
+        explanation: "C is correct because metrics are specific measures used to track performance and progress. A is wrong because mental models are ways of thinking, not the actual numbers being tracked. B is tempting, but data is broader; these numbers are being used specifically as performance measures, which makes them metrics. D is wrong because inherent processes are built-in workflows, not the measurement concept described here."
+    },
+    {
+        scenario: "A manager who helped design a scheduling app explains it to interns using technical words like API, sync latency, and exception logic. The interns look confused, but the manager keeps going because the system seems obvious to her. A teammate later says the manager forgot what it feels like to be a beginner.",
+        question: "Which concept BEST explains the manager's mistake?",
+        options: [
+            "A. Curse of knowledge because she has trouble seeing the app from a beginner's point of view",
+            "B. Disruptive technology because the app is changing an old process",
+            "C. Hype cycle because excitement about the app is unrealistic",
+            "D. Moore's Law because computing power has improved over time"
+        ],
+        correct: 0,
+        explanation: "A is correct because the curse of knowledge happens when someone who knows a subject well struggles to imagine what it is like not to know it. B is wrong because the issue is communication, not market disruption. C is wrong because the scenario is not about public excitement rising and falling around technology. D is wrong because Moore's Law concerns computing performance trends, not expert communication problems."
+    },
+    {
+        scenario: "A new AI note-taking tool becomes wildly popular on social media. Students and managers begin claiming it will replace meetings, emails, and project software within months. A year later, many users realize the tool is helpful in some cases but not nearly as revolutionary as early claims suggested. Their professor says this pattern is common with new technology.",
+        question: "Which concept BEST matches this rise and fall in expectations?",
+        options: [
+            "A. Mental models because people used internal assumptions to predict value",
+            "B. Hype cycle because excitement rose quickly before settling into more realistic expectations",
+            "C. Software because the tool runs on code instead of hardware",
+            "D. Capital because investors often fund trendy technologies"
+        ],
+        correct: 1,
+        explanation: "B is correct because the hype cycle describes the pattern of inflated expectations followed by disappointment and then a more realistic understanding. A is partly related because people do use assumptions, but the specific pattern in the scenario is the hype cycle. C is wrong because calling it software is true but far too broad. D is wrong because funding may be part of the story, but the core concept is the cycle of technological hype and adjustment."
+    },
+    {
+        scenario: "A company has plenty of customer names, purchase totals, and website click records, but managers still make poor decisions because they do not understand what the numbers mean or how they connect to the business. One executive says the team needs better ways of thinking about cause and effect, not just more information in spreadsheets.",
+        question: "Which concept BEST captures what the executive says the team is missing?",
+        options: [
+            "A. Data because raw facts are the only thing managers need",
+            "B. Capital because better decisions require more investment",
+            "C. Mental models because managers need stronger frameworks for interpreting what they see",
+            "D. Software because better apps automatically improve decision quality"
+        ],
+        correct: 2,
+        explanation: "C is correct because mental models are the internal frameworks people use to interpret information and make decisions. A is wrong because the scenario explicitly says the company already has a lot of data. B is wrong because more funding does not solve the problem of weak thinking. D is wrong because software can help, but the executive is saying the real gap is in how managers understand and interpret the information."
+    }
+];
+
+function showTab(id, el) {
+    document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+}
+
+function renderVocab() {
+    const container = document.getElementById('vocab-container');
+    container.innerHTML = vocabData.map(item => `
+        <div class="vocab-card">
+            <h3>${item.term}</h3>
+            <span class="label">Exact Definition</span>
+            <p>${item.exact}</p>
+            <span class="label">Simple Definition</span>
+            <p>${item.simple}</p>
+            <div class="example-box">
+                <span class="label" style="margin-top:0">Example</span>
+                ${item.example}
+            </div>
+        </div>
+    `).join('');
+}
+
+function filterVocab() {
+    const query = document.getElementById('search').value.toLowerCase();
+    const cards = document.querySelectorAll('.vocab-card');
+    cards.forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(query) ? 'block' : 'none';
+    });
+}
+
+function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = quizData.map((item, i) => `
+        <div class="q-card" id="q${i}">
+            <div class="q-number">${i + 1}.</div>
+            <p class="scenario">${item.scenario}</p>
+            <p class="question-line">${item.question}</p>
+            ${item.options.map((opt, oi) => `
+                <button class="option" onclick="checkAnswer(${i}, ${oi})">${opt}</button>
+            `).join('')}
+            <div class="answer-block" id="exp${i}">
+                <p><strong>Correct answer:</strong> ${String.fromCharCode(65 + item.correct)}</p>
+                <p><strong>Explanation:</strong> ${item.explanation}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+function checkAnswer(qIdx, oIdx) {
+    const q = quizData[qIdx];
+    const card = document.getElementById(`q${qIdx}`);
+    const options = card.querySelectorAll('.option');
+    const exp = document.getElementById(`exp${qIdx}`);
+
+    options.forEach(btn => btn.disabled = true);
+
+    if (oIdx === q.correct) {
+        options[oIdx].classList.add('correct');
+        exp.style.background = "rgba(35, 134, 54, 0.12)";
+    } else {
+        options[oIdx].classList.add('wrong');
+        options[q.correct].classList.add('correct');
+        exp.style.background = "rgba(218, 54, 51, 0.12)";
+    }
+
+    exp.style.display = "block";
+}
+
+renderVocab();
+renderQuiz();
+</script>
+
+</body>
+</html>
